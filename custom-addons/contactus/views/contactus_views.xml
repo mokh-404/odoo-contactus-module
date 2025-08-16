@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Contact Inquiry Tree View -->
+    <record id="view_contact_inquiry_tree" model="ir.ui.view">
+        <field name="name">contact.inquiry.tree</field>
+        <field name="model">contact.inquiry</field>
+        <field name="arch" type="xml">
+            <tree string="Contact Inquiries">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="business_field"/>
+                <field name="state"/>
+                <field name="create_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Contact Inquiry Form View -->
+    <record id="view_contact_inquiry_form" model="ir.ui.view">
+        <field name="name">contact.inquiry.form</field>
+        <field name="model">contact.inquiry</field>
+        <field name="arch" type="xml">
+            <form string="Contact Inquiry">
+                <header>
+                    <button name="action_contact" string="Mark as Contacted" type="object" 
+                            attrs="{'invisible': [('state', '!=', 'new')]}" class="oe_highlight"/>
+                    <button name="action_qualify" string="Qualify" type="object" 
+                            attrs="{'invisible': [('state', 'not in', ['new', 'contacted'])]}" class="oe_highlight"/>
+                    <button name="action_close" string="Close" type="object" 
+                            attrs="{'invisible': [('state', '=', 'closed')]}" class="oe_highlight"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,contacted,qualified"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Contact Information">
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+                        <group string="Business Information">
+                            <field name="business_field"/>
+                            <field name="employee_count"/>
+                        </group>
+                    </group>
+                    <group string="Goals &amp; Notes">
+                        <field name="goals" nolabel="1"/>
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                    <group string="Timeline">
+                        <field name="create_date"/>
+                        <field name="contact_date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Contact Inquiry Search View -->
+    <record id="view_contact_inquiry_search" model="ir.ui.view">
+        <field name="name">contact.inquiry.search</field>
+        <field name="model">contact.inquiry</field>
+        <field name="arch" type="xml">
+            <search string="Search Contact Inquiries">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="business_field"/>
+                <filter string="New" name="new" domain="[('state', '=', 'new')]"/>
+                <filter string="Contacted" name="contacted" domain="[('state', '=', 'contacted')]"/>
+                <filter string="Qualified" name="qualified" domain="[('state', '=', 'qualified')]"/>
+                <filter string="Closed" name="closed" domain="[('state', '=', 'closed')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Business Field" name="group_business" context="{'group_by': 'business_field'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Contact Inquiry Action -->
+    <record id="action_contact_inquiry" model="ir.actions.act_window">
+        <field name="name">Contact Inquiries</field>
+        <field name="res_model">contact.inquiry</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No contact inquiries yet!
+            </p>
+            <p>
+                Contact inquiries from your website will appear here.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item -->
+    <menuitem id="menu_contact_inquiry"
+               name="Contact Inquiries"
+               parent="website.menu_website_configuration"
+               action="action_contact_inquiry"
+               sequence="20"/>
+</odoo>

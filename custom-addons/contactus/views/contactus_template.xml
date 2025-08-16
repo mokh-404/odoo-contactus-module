@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="contactus_page" name="Contact Us Page">
+        <t t-call="web.layout">
+            <head>
+            <!-- Google Fonts: Almarai for Arabic, Poppins for English -->
+            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+            <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&amp;family=Poppins:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+            <link rel="stylesheet" href="/contactus/static/src/css/styles.css"/>
+        </head>
+        <body>
+            <main class="contact-page">
+                <!-- Section 1: Hero Banner -->
+                <header class="hero-section">
+                    <div class="hero-background"></div>
+                    <h1>تواصل معنا</h1>
+                </header>
+
+                <!-- Section 2: Main Content (Form and Info) -->
+                <div class="content-wrapper">
+                    
+                    <!-- Left Side: Contact Form -->
+                    <section class="form-section">
+                        <div class="form-container">
+                            <div class="form-header">
+                                <h2>اتصل بنا</h2>
+                                <p>خطوات قليلة للحصول على عمل تجاري رائع ومبسط</p>
+                            </div>
+                            
+                            <!-- Success/Error Messages -->
+                            <t t-if="success" class="alert alert-success">
+                                <t t-esc="success"/>
+                            </t>
+                            <t t-if="error" class="alert alert-danger">
+                                <t t-esc="error"/>
+                            </t>
+                            
+                            <form action="/contactus/submit" method="post">
+                                <div class="form-group">
+                                    <input type="text" name="name" placeholder="Name" required="required"/>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" name="email" placeholder="Email" required="required"/>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" name="phone" placeholder="Phone Number"/>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" name="business_field" placeholder="Business Field"/>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" name="employee_count" placeholder="How many employees you currently have?"/>
+                                </div>
+                                <div class="form-group">
+                                    <textarea name="goals" placeholder="What goals you want to achieve with the system?" rows="3"></textarea>
+                                </div>
+                                <button type="submit">Yes, I want to improve my business</button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- Right Side: Contact Information -->
+                    <section class="info-section">
+                        <!-- MODIFICATION: HTML structure updated to split heading and span -->
+                        <h2>
+                            تواصل معنا للحصول
+                            <span>على حلول ودعم Odoo من الخبراء</span>
+                        </h2>
+                        <hr class="divider"/>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <svg width="21" height="28" viewBox="0 0 21 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M10.5 13.3125C9.58832 13.3125 8.71398 12.9503 8.06932 12.3057C7.42466 11.661 7.0625 10.7867 7.0625 9.875C7.0625 8.96332 7.42466 8.08898 8.06932 7.44432C8.71398 6.79966 9.58832 6.4375 10.5 6.4375C11.4117 6.4375 12.286 6.79966 12.9307 7.44432C13.5753 8.08898 13.9375 8.96332 13.9375 9.875C13.9375 10.3264 13.8486 10.7734 13.6758 11.1905C13.5031 11.6075 13.2499 11.9865 12.9307 12.3057C12.6115 12.6249 12.2325 12.8781 11.8155 13.0508C11.3984 13.2236 10.9514 13.3125 10.5 13.3125ZM10.5 0.25C7.94729 0.25 5.49913 1.26406 3.6941 3.0691C1.88906 4.87413 0.875 7.32229 0.875 9.875C0.875 17.0937 10.5 27.75 10.5 27.75C10.5 27.75 20.125 17.0937 20.125 9.875C20.125 7.32229 19.1109 4.87413 17.3059 3.0691C15.5009 1.26406 13.0527 0.25 10.5 0.25Z" fill="white"/>
+                                </svg>
+                                <p>8113 - شارع قيس بن زهير<br/>المنار – جدة – المملكة العربية السعودية</p>
+                            </div>
+                            <div class="contact-item">
+                                <svg width="20" height="17" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M18 0.5H2C0.9 0.5 0.00999999 1.4 0.00999999 2.5L0 14.5C0 15.6 0.9 16.5 2 16.5H18C19.1 16.5 20 15.6 20 14.5V2.5C20 1.4 19.1 0.5 18 0.5ZM17.6 4.75L10.53 9.17C10.21 9.37 9.79 9.37 9.47 9.17L2.4 4.75C2.29973 4.69371 2.21192 4.61766 2.14189 4.52645C2.07186 4.43525 2.02106 4.33078 1.99258 4.21937C1.96409 4.10796 1.9585 3.99194 1.97616 3.87831C1.99381 3.76468 2.03434 3.65581 2.09528 3.5583C2.15623 3.46079 2.23632 3.37666 2.33073 3.311C2.42513 3.24533 2.53187 3.19951 2.6445 3.1763C2.75712 3.15309 2.87328 3.15297 2.98595 3.17595C3.09863 3.19893 3.20546 3.24453 3.3 3.31L10 7.5L16.7 3.31C16.7945 3.24453 16.9014 3.19893 17.014 3.17595C17.1267 3.15297 17.2429 3.15309 17.3555 3.1763C17.4681 3.19951 17.5749 3.24533 17.6693 3.311C17.7637 3.37666 17.8438 3.46079 17.9047 3.5583C17.9657 3.65581 18.0062 3.76468 18.0238 3.87831C18.0415 3.99194 18.0359 4.10796 18.0074 4.21937C17.9789 4.33078 17.9281 4.43525 17.8581 4.52645C17.7881 4.61766 17.7003 4.69371 17.6 4.75Z" fill="white"/>
+                                </svg>
+                                <a href="mailto:moh.salah@cloudsystems.sa">moh.salah@cloudsystems.sa</a>
+                            </div>
+                            <div class="contact-item">
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M18.0004 12.46L12.7304 11.85L10.2104 14.37C7.37179 12.9259 5.06445 10.6186 3.62039 7.78L6.15039 5.25L5.54039 0H0.0303908C-0.549609 10.18 7.82039 18.55 18.0004 17.97V12.46Z" fill="white"/>
+                                </svg>
+                                <a href="tel:+966531170590">+966 53 117 0590</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </body>
+        </t>
+    </template>
+</odoo>
